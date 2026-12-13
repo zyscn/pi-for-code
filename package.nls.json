@@ -1,0 +1,20 @@
+{
+  "pi.language.description": "Language for the Pi interface and its messages. `auto` follows the VS Code display language and falls back to English.",
+  "pi.language.item.auto": "Follow VS Code",
+  "pi.language.item.en": "English",
+  "pi.language.item.zh": "Chinese (Simplified)",
+  "pi.language.desc.auto": "Use the VS Code display language, English when it is not Chinese.",
+  "pi.language.desc.en": "Always use English.",
+  "pi.language.desc.zh": "Always use Simplified Chinese.",
+  "pi.permissionMode.description": "Default permission mode when the chat first opens and when a new session starts. The permission menu in the chat only switches the current session; changing this setting does not interrupt a running task.",
+  "pi.permissionMode.item.ask": "Ask permission",
+  "pi.permissionMode.item.auto": "Auto",
+  "pi.permissionMode.item.plan": "Plan",
+  "pi.permissionMode.desc.ask": "Confirm before Pi edits files, runs commands, or calls custom tools.",
+  "pi.permissionMode.desc.auto": "Let Pi run tools and edit files without confirming each step.",
+  "pi.permissionMode.desc.plan": "Read and search only. MCP and other extensions are disabled, and Pi proposes a plan first.",
+  "pi.remotePort.description": "Port for LAN phone access. Off by default; turn it on from Pi's phone remote panel, and restart access after changing the port.",
+  "pi.command.remote": "Phone remote",
+  "pi.command.remoteStart": "Turn on LAN phone access",
+  "pi.command.remoteStop": "Turn off LAN phone access"
+}

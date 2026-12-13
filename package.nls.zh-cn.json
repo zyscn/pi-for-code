@@ -1,0 +1,20 @@
+{
+  "pi.language.description": "Pi 界面与提示信息的语言。`auto` 跟随 VS Code 显示语言，非中文环境使用英文。",
+  "pi.language.item.auto": "跟随 VS Code",
+  "pi.language.item.en": "English",
+  "pi.language.item.zh": "简体中文",
+  "pi.language.desc.auto": "跟随 VS Code 显示语言，非中文环境使用英文。",
+  "pi.language.desc.en": "始终使用英文。",
+  "pi.language.desc.zh": "始终使用简体中文。",
+  "pi.permissionMode.description": "默认执行权限模式，在首次打开聊天和新建会话时生效。聊天中的权限菜单只切换当前会话；修改此设置不会中断正在进行的任务。",
+  "pi.permissionMode.item.ask": "询问权限",
+  "pi.permissionMode.item.auto": "自动执行",
+  "pi.permissionMode.item.plan": "规划模式",
+  "pi.permissionMode.desc.ask": "修改文件、运行命令和调用自定义工具前确认。",
+  "pi.permissionMode.desc.auto": "允许 Pi 执行工具和修改文件，无需逐次确认。",
+  "pi.permissionMode.desc.plan": "只允许读取和搜索，禁用 MCP 和其他扩展，先给出实现方案。",
+  "pi.remotePort.description": "局域网手机访问端口。默认关闭，通过 Pi 的手机远程面板开启；更改端口后重新开启访问。",
+  "pi.command.remote": "手机远程",
+  "pi.command.remoteStart": "开启局域网手机访问",
+  "pi.command.remoteStop": "关闭局域网手机访问"
+}

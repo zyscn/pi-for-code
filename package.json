@@ -1,0 +1,284 @@
+{
+  "name": "pi-for-code",
+  "displayName": "Pi for Code",
+  "description": "A native coding workspace for Pi: streaming chat, tool approvals, file context, and session history.",
+  "version": "0.3.0",
+  "publisher": "zyscn",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "keywords": [
+    "pi",
+    "agent",
+    "ai",
+    "chat",
+    "coding"
+  ],
+  "icon": "media/icon.png",
+  "main": "./dist/extension.cjs",
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onView:pi.chat"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "Pi can execute commands and edit workspace files."
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "pi",
+          "title": "Pi",
+          "icon": "media/pi.svg"
+        }
+      ]
+    },
+    "views": {
+      "pi": [
+        {
+          "id": "pi.chat",
+          "name": "Pi",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "pi.open",
+        "title": "Open Chat",
+        "category": "Pi",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "pi.openEditor",
+        "title": "Open Chat in Editor",
+        "category": "Pi",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "pi.newSession",
+        "title": "New Session",
+        "category": "Pi",
+        "icon": "$(add)"
+      },
+      {
+        "command": "pi.resume",
+        "title": "Resume Session",
+        "category": "Pi",
+        "icon": "$(history)"
+      },
+      {
+        "command": "pi.addSelection",
+        "title": "Add Selection to Chat",
+        "category": "Pi",
+        "icon": "$(mention)"
+      },
+      {
+        "command": "pi.addFile",
+        "title": "Add File to Chat",
+        "category": "Pi"
+      },
+      {
+        "command": "pi.selectModel",
+        "title": "Select Model",
+        "category": "Pi"
+      },
+      {
+        "command": "pi.restart",
+        "title": "Restart Agent",
+        "category": "Pi"
+      },
+      {
+        "command": "pi.settings",
+        "title": "Open Settings",
+        "category": "Pi",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "pi.logs",
+        "title": "Show Agent Logs",
+        "category": "Pi"
+      },
+      {
+        "command": "pi.remote", "title": "%pi.command.remote%", "category": "Pi", "icon": "$(device-mobile)"
+      },
+      {
+        "command": "pi.remoteStart", "title": "%pi.command.remoteStart%", "category": "Pi"
+      },
+      {
+        "command": "pi.remoteStop", "title": "%pi.command.remoteStop%", "category": "Pi"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "pi.addSelection",
+          "when": "editorHasSelection",
+          "group": "pi"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "pi.addFile",
+          "when": "resourceScheme == file && !explorerResourceIsFolder",
+          "group": "pi"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "pi.open",
+        "key": "ctrl+alt+p",
+        "mac": "cmd+alt+p"
+      },
+      {
+        "command": "pi.addSelection",
+        "key": "ctrl+alt+k",
+        "mac": "cmd+alt+k",
+        "when": "editorHasSelection"
+      }
+    ],
+    "configuration": {
+      "title": "Pi",
+      "properties": {
+        "pi.executable": {
+          "type": "string",
+          "default": "pi",
+          "scope": "machine",
+          "description": "Pi executable name or absolute path. Install @earendil-works/pi-coding-agent globally first."
+        },
+        "pi.additionalArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "machine",
+          "description": "Additional CLI arguments, for example --no-mcp. Model and session settings are managed by the extension."
+        },
+        "pi.model": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Initial model in provider/model-id format. Empty uses Pi's configured default."
+        },
+        "pi.thinkingLevel": {
+          "type": "string",
+          "enum": [
+            "off",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "medium",
+          "description": "Initial reasoning level. The model picker exposes supported levels."
+        },
+        "pi.language": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "en",
+            "zh"
+          ],
+          "enumItemLabels": [
+            "%pi.language.item.auto%",
+            "%pi.language.item.en%",
+            "%pi.language.item.zh%"
+          ],
+          "enumDescriptions": [
+            "%pi.language.desc.auto%",
+            "%pi.language.desc.en%",
+            "%pi.language.desc.zh%"
+          ],
+          "default": "auto",
+          "scope": "window",
+          "markdownDescription": "%pi.language.description%"
+        },
+        "pi.permissionMode": {
+          "type": "string",
+          "enum": [
+            "ask",
+            "auto",
+            "plan"
+          ],
+          "enumItemLabels": [
+            "%pi.permissionMode.item.ask%",
+            "%pi.permissionMode.item.auto%",
+            "%pi.permissionMode.item.plan%"
+          ],
+          "enumDescriptions": [
+            "%pi.permissionMode.desc.ask%",
+            "%pi.permissionMode.desc.auto%",
+            "%pi.permissionMode.desc.plan%"
+          ],
+          "default": "ask",
+          "scope": "machine",
+          "markdownDescription": "%pi.permissionMode.description%"
+        },
+        "pi.autoResume": {
+          "type": "boolean",
+          "default": true,
+          "description": "Resume the last Pi session opened in this workspace."
+        },
+        "pi.remotePort": { "type": "integer", "default": 7681, "minimum": 1024, "maximum": 65535, "scope": "machine", "description": "%pi.remotePort.description%" },
+        "pi.contextMaxBytes": {
+          "type": "integer",
+          "default": 131072,
+          "minimum": 1024,
+          "maximum": 1048576,
+          "description": "Maximum bytes per attached text file. Oversized files are rejected with an explanation."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "check": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "test:ui": "playwright test",
+    "test:host": "node scripts/test-host.mjs",
+    "test:pi": "tsx --test tests/integration/real-pi.test.ts",
+    "preview": "node scripts/preview.mjs",
+    "package": "npm run build && vsce package --no-dependencies --allow-missing-repository --no-rewrite-relative-links",
+    "vscode:prepublish": "npm run build"
+  },
+  "dependencies": {
+    "cross-spawn": "^7.0.6",
+    "diff": "^8.0.2",
+    "dompurify": "^3.3.0",
+    "highlight.js": "^11.11.1",
+    "lucide-react": "^0.468.0",
+    "marked": "^17.0.0",
+    "qrcode-generator": "^2.0.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "@types/cross-spawn": "^6.0.6",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/vscode": "^1.96.0",
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^3.6.0",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}
