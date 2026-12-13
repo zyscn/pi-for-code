@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2 — 2026-12-13
+
+- Fix the Marketplace source link: 0.3.1 was packaged before the repository moved, so
+  it pointed at a GitHub repository that no longer exists.
+- `repository`, `homepage`, and `bugs` now resolve to github.com/zyscn/pi-for-code.
+
 ## 0.3.1 — 2026-12-13
 
 - Point `repository`, `homepage`, and `bugs` at the new GitHub repository, so the Marketplace listing links the source.

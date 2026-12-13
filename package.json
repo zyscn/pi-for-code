@@ -2,7 +2,7 @@
   "name": "pi-for-code",
   "displayName": "Pi for Code",
   "description": "A native coding workspace for Pi: streaming chat, tool approvals, file context, and session history.",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "publisher": "zyscn",
   "repository": { "type": "git", "url": "https://github.com/zyscn/pi-for-code.git" },
   "homepage": "https://github.com/zyscn/pi-for-code#readme",
