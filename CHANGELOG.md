@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1 — 2026-12-13
+
+- Point `repository`, `homepage`, and `bugs` at the new GitHub repository, so the Marketplace listing links the source.
+- Align the README title and English opening with the published name, "Pi for Code".
+- Update the VSIX install filename in both README languages.
+
 ## 0.3.0 — 2026-12-13
 
 - Added a full Chinese/English interface. The extension follows the VS Code display language and falls back to English, and the new `pi.language` setting (`auto` / `en` / `zh`) overrides it.

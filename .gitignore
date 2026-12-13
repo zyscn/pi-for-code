@@ -5,6 +5,7 @@ test-results/
 playwright-report/
 .test-host/
 .preview/
+/*.png
 .workbuddy/
 *.genie
 .wbapp_*

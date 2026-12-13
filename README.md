@@ -1,4 +1,4 @@
-# Pi Workspace
+# Pi for Code
 
 [简体中文](#简体中文) · [English](#english)
 
@@ -17,10 +17,10 @@
    pi
    ```
 
-2. 在 VS Code 的扩展菜单中选择 **Install from VSIX… / 从 VSIX 安装…**，安装 `pi-for-code-0.3.0.vsix`。也可以运行：
+2. 在 VS Code 的扩展菜单中选择 **Install from VSIX… / 从 VSIX 安装…**，安装 `pi-for-code-0.3.1.vsix`。也可以运行：
 
    ```sh
-   code --install-extension pi-for-code-0.3.0.vsix
+   code --install-extension pi-for-code-0.3.1.vsix
    ```
 
 3. 打开一个本地项目，点击活动栏上的 **π**，或按 `Ctrl+Alt+P`（macOS：`Cmd+Alt+P`）。扩展自动启动该项目下的 Pi RPC 进程。
@@ -147,7 +147,7 @@ tests/               协议、界面、真实 Pi 和扩展宿主检查
 
 ## English
 
-Pi Workspace is a VS Code coding assistant backed by the **pi agent**. It mirrors the sidebar interaction of Claude Code for VS Code — chat, tool execution, permission prompts, file context, and session resume — with its own Pi branding and assets.
+Pi for Code is a VS Code coding assistant backed by the **pi agent**. It mirrors the sidebar interaction of Claude Code for VS Code — chat, tool execution, permission prompts, file context, and session resume — with its own Pi branding and assets.
 
 ### Getting started
 
@@ -160,10 +160,10 @@ Requires **VS Code 1.96+** and **Pi 1.4.0+** (for the `agent_settled` event). Ve
    pi
    ```
 
-2. In the VS Code Extensions view choose **Install from VSIX…** and pick `pi-for-code-0.3.0.vsix`, or run:
+2. In the VS Code Extensions view choose **Install from VSIX…** and pick `pi-for-code-0.3.1.vsix`, or run:
 
    ```sh
-   code --install-extension pi-for-code-0.3.0.vsix
+   code --install-extension pi-for-code-0.3.1.vsix
    ```
 
 3. Open a local project and click **π** in the activity bar, or press `Ctrl+Alt+P` (`Cmd+Alt+P` on macOS). The extension starts a Pi RPC process for that project.
