@@ -4,6 +4,9 @@
   "description": "A native coding workspace for Pi: streaming chat, tool approvals, file context, and session history.",
   "version": "0.3.0",
   "publisher": "zyscn",
+  "repository": { "type": "git", "url": "https://github.com/zs6/pi-for-code.git" },
+  "homepage": "https://github.com/zs6/pi-for-code#readme",
+  "bugs": { "url": "https://github.com/zs6/pi-for-code/issues" },
   "license": "MIT",
   "engines": {
     "vscode": "^1.96.0"
@@ -254,7 +257,7 @@
     "test:host": "node scripts/test-host.mjs",
     "test:pi": "tsx --test tests/integration/real-pi.test.ts",
     "preview": "node scripts/preview.mjs",
-    "package": "npm run build && vsce package --no-dependencies --allow-missing-repository --no-rewrite-relative-links",
+    "package": "npm run build && vsce package --no-dependencies --no-rewrite-relative-links",
     "vscode:prepublish": "npm run build"
   },
   "dependencies": {
